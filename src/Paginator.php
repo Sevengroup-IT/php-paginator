@@ -24,7 +24,7 @@ class Paginator
      * @param int $currentPage The current page number.
      * @param string $urlPattern A URL for each page, with (:num) as a placeholder for the page number. Ex. '/foo/page/(:num)'
      */
-    public function __construct($totalItems, $itemsPerPage, $currentPage, $urlPattern = '')
+    public function __construct(int $totalItems, int $itemsPerPage, int $currentPage, string $urlPattern = '')
     {
         $this->totalItems = $totalItems;
         $this->itemsPerPage = $itemsPerPage;
@@ -145,7 +145,7 @@ class Paginator
         return str_replace(self::NUM_PLACEHOLDER, $pageNum, $this->urlPattern);
     }
 
-    public function getFirstPage(): int
+    public function getFirstPage(): ?int
     {
         if ($this->currentPage > 1) {
             return 1;
@@ -155,9 +155,9 @@ class Paginator
     }
 
     /**
-    * @return null | string
+    * @return string | null
     */
-    public function getFirstUrl(): mixed
+    public function getFirstUrl(): ?string
     {
         if (!$this->getFirstPage()) {
             return null;
@@ -167,9 +167,9 @@ class Paginator
     }
 
     /**
-    * @return null | string
-    */
-    public function getLastPage(): mixed
+    * @return int|null
+     */
+    public function getLastPage(): ?int
     {
         if ($this->currentPage < $this->numPages) {
             return $this->numPages;
@@ -179,9 +179,9 @@ class Paginator
     }
 
     /**
-    * @return null | string
+    * @return string | null
     */
-    public function getLastUrl(): mixed
+    public function getLastUrl(): ?string
     {
         if (!$this->getLastPage()) {
             return null;
@@ -191,9 +191,9 @@ class Paginator
     }
 
     /**
-    * @return null | int
+    * @return int | null
     */
-    public function getNextPage(): mixed
+    public function getNextPage(): ?int
     {
         if ($this->currentPage < $this->numPages) {
             return $this->currentPage + 1;
@@ -203,9 +203,9 @@ class Paginator
     }
 
     /**
-    * @return null | int
+    * @return int | null
     */    
-    public function getPrevPage(): mixed
+    public function getPrevPage(): ?int
     {
         if ($this->currentPage > 1) {
             return $this->currentPage - 1;
@@ -215,9 +215,9 @@ class Paginator
     }
 
     /**
-    * @return null | int
-    */
-    public function getNextUrl(): mixed
+    * @return string|null
+     */
+    public function getNextUrl(): ?string
     {
         if (!$this->getNextPage()) {
             return null;
@@ -229,7 +229,7 @@ class Paginator
     /**
      * @return string|null
      */
-    public function getPrevUrl(): mixed
+    public function getPrevUrl(): ?string
     {
         if (!$this->getPrevPage()) {
             return null;
@@ -304,7 +304,7 @@ class Paginator
      *
      * @param int $pageNum
      * @param bool $isCurrent
-     * @return Array
+     * @return array
      */
     protected function createPage(int $pageNum, bool $isCurrent = false): array
     {
@@ -367,9 +367,9 @@ class Paginator
     }
 
     /**
-    * @return null | int
-    */
-    public function getCurrentPageFirstItem(): mixed
+    * @return int | float|null
+     */
+    public function getCurrentPageFirstItem(): int|null|float
     {
         $first = ($this->currentPage - 1) * $this->itemsPerPage + 1;
 
@@ -381,9 +381,9 @@ class Paginator
     }
 
     /**
-    * @return null | int
-    */
-    public function getCurrentPageLastItem(): mixed
+    * @return int | float|null
+     */
+    public function getCurrentPageLastItem(): int|null|float
     {
         $first = $this->getCurrentPageFirstItem();
         if ($first === null) {
@@ -455,7 +455,7 @@ class Paginator
     /**
     * @return string
     */
-    public function getLastText()
+    public function getLastText(): string
     {
         return $this->lastText;
     }
